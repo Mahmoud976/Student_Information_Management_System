@@ -1,5 +1,11 @@
 # 🎓 Student Information Management System (SIMS)
 
+[![Release](https://img.shields.io/github/v/release/Mahmoud976/STM32-Smart-Car-Parking-System)](https://github.com/Mahmoud976/Student_Information_Management_System/releases/tag/v1.0.0
+)
+
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+
 A highly optimized, production-grade **C-based Management System** driven by a customized infrastructure backend. This project features a **complete bare-metal implementation of the standard C string and memory library (`string.h`) from scratch** combined with a robust **Binary Object-File Database System**. It demonstrates deep competence in translation unit architecture, pointer arithmetic, static tracking, and defensive input validation crucial for **Embedded Systems**, automotive software, and high-reliability programming.
 
 ---
