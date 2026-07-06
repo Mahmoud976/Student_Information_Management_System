@@ -1,140 +1,218 @@
 # 🎓 Student Information Management System (SIMS)
 
-A professional, highly modular **C-based Management System** designed with an architecture-driven topology to process student academic logs, performance metrics, and in-memory database indexing. This project showcases strict adherence to procedural software design, custom memory string libraries, functional encapsulation, and defensive programming essential for **Systems Programming** and **Embedded Data Logging**.
+A highly optimized, production-grade **C-based Management System** driven by a customized infrastructure backend. This project features a **complete bare-metal implementation of the standard C string and memory library (`string.h`) from scratch** combined with a robust **Binary Object-File Database System**. It demonstrates deep competence in translation unit architecture, pointer arithmetic, static tracking, and defensive input validation crucial for **Embedded Systems**, automotive software, and high-reliability programming.
 
 ---
 
-## 🛠️ Software Architecture & Design Patterns
-- **Language Standard:** ANSI C (100% Type-Safe) with deep modular decoupling.
-- **Architectural Pattern:** Layered State-Machine architecture separating user control orchestration, data operations, and infrastructure libraries.
-- **Object-Oriented in C:** Encapsulated design pattern where each domain maintains independent control of its parameters via discrete translation units (`.c` and `.h`).
+## 🛠️ Software Architecture & Design Framework
+- **Language Standard:** ANSI C (100% Type-Safe Structure Matrix).
+- **Core Design Goal:** Zero dependency on external standard C text utilities (`<string.h>`). Every single dynamic string processing manipulation inside the system runs through proprietary verified algorithms.
+- **Project Design:** Object-Oriented design patterns implemented in standard C (Encapsulation via independent modules using independent `.c` and `.h` translation units).
+- **Data Persistence:** In-memory cached operations integrated with dynamic Binary File I/O stream serialization.
 
 ---
 
 ## 📁 Repository Structure Topology
 
-The physical layout mapping mirrors the internal Visual Studio Filter structure for seamless navigation and maintenance:
+The physical layout layout mirrors the underlying project source structure within the environment:
 
 ```text
 Student_Information_Management_System/
 ├── Student_Information_Management_System_v1/
 │   ├── APP/                # Application Orchestration Layer
-│   │   ├── App.c           # Implements the master loop & system state machine
-│   │   └── App.h           # Main program interface routing declarations
-│   ├── String_L/           # Custom String Infrastructure & Data Types
-│   │   ├── String.c        # Vulnerability-free text parsing & processing engines
-│   │   ├── String.h        # Secure string manipulation interfaces
-│   │   └── My Typedef.h    # Standard environment typedef overrides & student structs
-│   ├── System/             # Database Management Engine
-│   │   ├── System.c        # Core CRUD data mutations (Add, View, Edit, Remove)
-│   │   └── System.h        # Database structures, constants & operational boundaries
-│   ├── main.c              # Application bootstrap entry point (invokes App_System)
-│   └── .gitignore          # Production build artifact filtering configuration
-└── Student_Information_Management_System_v1.sln  # Visual Studio Solution Workspace
+│   │   ├── App.c           # Master execution switch loop & interactive console UI
+│   │   └── App.h           # Core system state configurations
+│   ├── String_L/           # Proprietary Infrastructure & Custom C-Standard Library
+│   │   ├── String.c        # In-house implementation of memory & string operations (Zero string.h)
+│   │   ├── String.h        # Exposed custom prototypes with explicit type-safety guards
+│   │   └── My Typedef.h    # Environment basic data-types overrides and core structs
+│   ├── System/             # Database Core Management Logic
+│   │   ├── System.c        # Student binary storage handling & CRUD logic mutations
+│   │   └── System.h        # Student record configuration data-structures & course matrices
+│   ├── main.c              # Application bootstrap routine (triggers App_System)
+│   └── .gitignore          # Production environment file system filter (Toptal template)
+└── Student_Information_Management_System_v1.sln  # Visual Studio Solution File
 ```
 
 ---
 
-## 🔀 Deep System Logic Flowchart
+## 🔀 Deep System Logic Flowcharts
 
-The diagram below details the operational runtime loop, conditional routing paths, and underlying data flow boundaries handled by the system controller:
+### 1. Master Application Flowchart (`App.c`)
+The following diagram tracks the runtime execution loop, command decoding sequence, and dynamic module interactions controlled by `App_System()`:
 
 ```mermaid
 graph TD
-    A([Bootstrap: main]) --> B[Invoke App_System Engine]
+    A([Bootstrap: main.c]) --> B[Invoke App_System Loop]
     B --> C[Render Administrative Console GUI Menu]
-    C --> D{Capture User Choice Action}
+    C --> D{Capture Choice 1-11}
     
-    %% Option 1: Create
-    D -- "Choice == 1" --> E[Add Student Interface]
-    E --> E1[Scan and Parse New UID]
-    E1 --> E2{Is UID Already Assigned?}
-    E2 -- "Yes (Collision)" --> E3[Raise System Alarm: DUPLICATE_ID] --> C
-    E2 -- "No (Unique)" --> E4[Scan Name & Academic Grades]
-    E4 --> E5{Validate Grade Constraints 0-100}
-    E5 -- "Invalid Bounds" --> E6[Raise System Alarm: INVALID_RANGE] --> C
-    E5 -- "Valid Bounds" --> E7[Commit Entry to Memory Database Array] --> C
+    %% Option 1: Manual Input
+    D -- "1" --> E[Add Student Manually] --> E1[Scan Record Values from Stdin]
+    E1 --> E2[Parse Name Input via custom my_strcspn] --> E3{Add_Student_Manually}
+    E3 -- F_OK --> S1[Print: Student added successfully] --> C
+    E3 -- Error --> Err1[Print: Error adding student] --> C
 
-    %% Option 2: Read All
-    D -- "Choice == 2" --> F[View All Students Engine]
-    F --> F1{Is DB Buffer Empty?}
-    F1 -- "Yes" --> F2[Display Alert: DATABASE_EMPTY] --> C
-    F1 -- "No" --> F3[Iterate Buffer and Render Tabular Output] --> C
+    %% Option 2: File Handling
+    D -- "2" --> F[Add Students From File] --> F1[Scan Target Filename String]
+    F1 --> F2{Add_Student_From_File}
+    F2 -- F_OK --> S2[Print: Students imported successfully] --> C
+    F2 -- Error --> Err2[Print: Error importing students] --> C
 
-    %% Option 3: Search
-    D -- "Choice == 3" --> G[Search Record by Target UID]
-    G --> G1[Execute Lookup Array Search Loop]
-    G1 --> G2{Index Reference Found?}
-    G2 -- "No Match" --> G3[Display Alert: RECORD_NOT_FOUND] --> C
-    G2 -- "Match Found" --> G4[Extract Data Segment & Print to Console] --> C
+    %% Option 3: Search ID
+    D -- "3" --> G[Find Student By ID] --> G1{Find_Student_By_ID}
+    G1 -- F_OK --> G2[Invoke Print_Student] --> C
+    G1 -- Error --> Err3[Print: Student not found] --> C
 
-    %% Option 4: Update
-    D -- "Choice == 4" --> H[Update Record Engine]
-    H --> H1[Locate Target Reference Index by UID]
-    H1 --> H2{Reference Registered?}
-    H2 -- "No" --> G3
-    H2 -- "Yes" --> H3[Scan New Values & Run Bounds Assessment]
-    H3 --> H4{Pass Validation?}
-    H4 -- "No" --> E6
-    H4 -- "Yes" --> H5[Over-write Cached Properties in Memory Block] --> C
+    %% Option 4: Search Name
+    D -- "4" --> H[Find Student By First Name] --> H1{Find_Student_By_First_Name}
+    H1 -- F_OK --> H2[Output Matched Records Profile] --> C
+    H1 -- Error --> Err4[Print: No students found with that first name] --> C
 
-    %% Option 5: Delete
-    D -- "Choice == 5" --> I[Delete Record Engine]
-    I --> I1[Locate Target Reference Index by UID]
-    I1 --> I2{Reference Registered?}
-    I2 -- "No" --> G3
-    I2 -- "Yes" --> I3[Shift Memory Arrays to Over-write Index Block]
-    I3 --> I4[Decrement Master Database Size Indicator Counter] --> C
+    %% Option 5: Filter Course
+    D -- "5" --> I[Get Students By Course] --> I1{Get_Students_By_Course}
+    I1 -- F_OK --> I2[Render Multi-Student Grade Table] --> C
+    I1 -- Error --> Err5[Print: No students found in this course] --> C
 
-    %% Option 6: Terminate
-    D -- "Choice == 6" --> K[Graceful Session Termination]
-    K --> L([De-allocate Engine and Return 0])
+    %% Option 6 & 7: Mutations
+    D -- "6" --> J[Update Student Engine] --> J1{Update_Student} --> C
+    D -- "7" --> K[Delete Single Student] --> K1{Delete_Student} --> C
+    
+    %% Option 8, 9 & 10: DB Control
+    D -- "8" --> L[Show All Students] --> L1{Show_All_Students} --> C
+    D -- "9" --> M[Delete All Students Safely] --> M1{Delete_All_Students_Safe} --> C
+    D -- "10" --> N[Restore DB from Backup] --> N1{Restore_Student_DB} --> C
+    
+    %% Exit
+    D -- "11" --> O([Exit Session: Break Loop])
+    D -- Default --> CD[Print: Invalid Choice] --> C
 
     style A fill:#4CAF50,stroke:#333,stroke-width:2px,color:#fff
-    style B fill:#2196F3,stroke:#333,stroke-width:1px,color:#fff
     style D fill:#FF9800,stroke:#333,stroke-width:2px,color:#fff
-    style L fill:#f44336,stroke:#333,stroke-width:2px,color:#fff
+    style O fill:#f44336,stroke:#333,stroke-width:2px,color:#fff
+```
+
+### 2. Core Database Mechanism Flowchart (`System.c`)
+This flowchart details the low-level binary parsing and validation checks occurring within the structural database layer:
+
+```mermaid
+graph TD
+    %% System Initialization
+    StartInit([Call: System_Init]) --> OpenInit[fopen: Students_Information.db with ab+]
+    OpenInit --> CheckInit{Is fptr NULL?}
+    CheckInit -- Yes --> RetFileError[Return: F_FILE_OPEN_ERROR]
+    CheckInit -- No --> CloseInit[fclose fptr & Guarantee Existence] --> RetOK[Return: F_OK]
+
+    %% Add Student From File
+    StartFile([Call: Add_Student_From_File]) --> CheckParam{import_file NULL?}
+    CheckParam -- Yes --> RetNotOK[Return: F_NOT_OK]
+    CheckParam -- No --> OpenImport[Open import_file with r & db with ab+]
+    OpenImport --> LoopLine{fgets: Read Line by Line}
+    
+    %% Parsing Loop
+    LoopLine -- Line Found --> ResetStruct[my_memset Student Struct to 0]
+    ResetStruct --> ParseID[Extract ID via my_strtok & atoi]
+    ParseID --> CheckDupDB[Scan DB for ID Collision]
+    CheckDupDB --> ParseName[Extract First/Last Name via my_strncpy]
+    ParseName --> ParseGPA[Extract & Validate GPA 0.0 to 4.0]
+    ParseGPA --> ParseCourses[Loop my_strtok: Validate & Filter Course IDs]
+    ParseCourses --> FinalCheck{Duplicate ID OR Invalid Course OR Count Mismatch?}
+    
+    FinalCheck -- Yes (Errors) --> PrintSkip[Print Error Status & Skip Line] --> LoopLine
+    FinalCheck -- No (Valid) --> WriteDB[fwrite: Append Student Struct to DB File] --> LoopLine
+    
+    LoopLine -- EOF --> CloseFiles[fclose Both Files] --> PrintComp[Print: Import completed] --> RetStatus[Return: status]
+
+    %% Add Student Manually
+    StartManual([Call: Add_Student_Manually]) --> OpenManual[Open DB with ab & rb]
+    OpenManual --> CheckDupManual{fread Loop: Does ID Exist & Active?}
+    CheckDupManual -- Yes --> RetExists[Return: F_ID_ALREADY_EXISTS]
+    CheckDupManual -- No --> WriteManual[fwrite: Append Struct to DB File] --> CloseManual[fclose Files] --> RetOK2[Return: F_OK]
+
+    style StartInit fill:#00BCD4,stroke:#333,stroke-width:2px,color:#fff
+    style StartFile fill:#2196F3,stroke:#333,stroke-width:2px,color:#fff
+    style StartManual fill:#9C27B0,stroke:#333,stroke-width:2px,color:#fff
+    style RetFileError fill:#f44336,stroke:#333,stroke-width:1px,color:#fff
 ```
 
 ---
 
-## 🧠 Functional Component Breakdowns
+## 🧠 Core Algorithms & Validation Logics
 
-### 1. Application Layer (`APP/`)
-Provides high-level abstraction. `App_System()` coordinates console rendering, state persistence loops, and serves as the translation layer between raw input commands and execution hooks inside the system core.
+### 1. Binary Object Database Engine (`System/`)
+Instead of storing records as vulnerable, slow-parsing plain text, the engine utilizes dynamic raw binary streams (`Students_Information.db`). It commits and extracts whole sequential memory blocks using `fwrite` and `fread` mapped directly to `sizeof(Student_t)`. This achieves hardware logging determinism equivalent to **EEPROM Flash Memory Logging**.
 
-### 2. Core Engine Layer (`System/`)
-The database kernel. Implements stable, predictive memory operations. It handles the low-level data structures representing student entities, keeps tracking of the active indexes, and manages memory manipulation patterns without introducing fragmentation or memory corruption.
+### 2. Comma-Separated Token Verification (`Add_Student_From_File`)
+A robust transactional parsing pipeline that acts as a gatekeeper for incoming file data:
+- **Tokenization:** Calls the custom `my_strtok` to extract fields.
+- **GPA Bounds Constraints:** Validates if `GPA` is strictly within academic range boundaries `[0.0f - 4.0f]`.
+- **Course Integrity Filters:** Screens isolated course sequences to prevent duplicate entries for a single student profile and automatically rejects misconfigured input records to protect runtime stability.
 
-### 3. Utility Infrastructure Layer (`String_L/`)
-Implements customized, safety-centric primitives via `My Typedef.h` and optimized string handling functions. This module avoids generic memory leaks and memory overrun conditions typical of unprotected native tracking libraries.
+### 3. Advanced Custom Text Utilities (`String_L/`)
+- **Stateful Parsing (`my_strtok`):** Employs an internal context tracker (`static char* next`) allowing continuous multi-module phrase segmentation without risking pointer decay or scope leakage.
+- **Safe Boundary Truncation (`my_strncpy` / `my_strcspn`):** Custom functions substitute dangerous legacy string buffers to systematically strip newline formatting characters and enforce null-termination (`'\0'`), preventing buffer overflow vulnerabilities.
 
 ---
 
 ## 🧪 Exhaustive Quality Verification Matrix (Test Suite)
 
-The system was subjected to rigorous deterministic boundary verification checks encompassing normal runtime parameters (**Happy Paths**) and explicit error injection tracking (**Edge Cases**):
+The system components were verified using a precise, deterministic test suite covering core operations, constraint enforcement, and exceptional error branches to prove absolute runtime predictability and data integrity:
 
-| Test Case ID | Test Target Domain | Input Conditions Provided | Expected Software State / Code | Pass/Fail |
+### 1. System Module & Binary DB Validation (`System.c`)
+
+| Test Case ID | Monitored Target Routine | Inputs / Simulation Conditions | Expected Return Status / Log Output | Pass/Fail |
 | :--- | :--- | :--- | :--- | :---: |
-| **TC_SIMS_001** | Database Insertion | Unique UID, Formatted Name, Valid Grade (85) | `SUCCESS` -> Entry Appended | ✅ Pass |
-| **TC_SIMS_002** | Collision Prevention | Attempt to insert an already assigned UID token | `ERROR_DUPLICATE_ID` -> Abort | ✅ Pass |
-| **TC_SIMS_003** | Overflow Grade Bounds | Assign a negative metric or input > 100 (e.g., 105) | `ERROR_INVALID_RANGE` -> Abort | ✅ Pass |
-| **TC_SIMS_004** | Global Empty Buffer | Invoke "View All Records" before any insertion | `ALERT_DATABASE_EMPTY` -> Notify | ✅ Pass |
-| **TC_SIMS_005** | ID Lookup Match | Search for a valid, previously registered student UID | Returns exact matched entity metadata | ✅ Pass |
-| **TC_SIMS_006** | ID Lookup Fault | Search for an unassigned random UID integer | `ALERT_RECORD_NOT_FOUND` -> Notify | ✅ Pass |
-| **TC_SIMS_007** | Mutable Property Change | Input valid modifications for a registered record | Entry properties mutated inside cache | ✅ Pass |
-| **TC_SIMS_008** | Entity Deletion | Request deletion of an active student record | Record erased, memory array shifted | ✅ Pass |
-| **TC_SIMS_009** | Deletion Fault | Attempt to remove a non-existent UID reference | `ERROR_RECORD_NOT_FOUND` -> Abort | ✅ Pass |
+| **TC_SYS_001** | `System_Init` | First system boot (DB file does not exist) | Returns `F_OK` -> Creates blank `Students_Information.db` | ✅ Pass |
+| **TC_SYS_002** | `Add_Student_From_File` | Pass a `NULL` pointer as a file path | Returns `F_NOT_OK` -> Safety guard triggers | ✅ Pass |
+| **TC_SYS_003** | `Add_Student_From_File` | Provide non-existing filename or path | Returns `F_FILE_OPEN_ERROR` -> Aborts operation | ✅ Pass |
+| **TC_SYS_004** | `Add_Student_From_File` | Parse row with invalid GPA out of bounds (e.g., `4.5` or `-0.5`) | Logs: `"Invalid GPA [Value] for student ID [ID]"` -> Row Ignored | ✅ Pass |
+| **TC_SYS_005** | `Add_Student_From_File` | Parse row with invalid expected course count (`> MAX_COURSES`) | Logs: `"Invalid expected course count [Count]"` -> Row Ignored | ✅ Pass |
+| **TC_SYS_006** | `Add_Student_From_File` | Parse row with out-of-range Course ID (`< 1` or `> MAX_COURSE_ID`) | Logs: `"Invalid course ID [Course_ID]"` -> Course Skipped | ✅ Pass |
+| **TC_SYS_007** | `Add_Student_From_File` | Parse row with redundant identical courses (e.g., `5, 5`) | Logs: `"Duplicate course [Course_ID]"` -> Deduplication Guard | ✅ Pass |
+| **TC_SYS_008** | `Add_Student_From_File` | Parse row with duplicate ID already active in the Database file | Logs: `"Skipping student ID [ID] due to errors: - Duplicate ID"` | ✅ Pass |
+| **TC_SYS_009** | `Add_Student_Manually` | Insert pointer pointing to `NULL` block structure | Returns `F_NOT_OK` -> Pointer protection guard | ✅ Pass |
+| **TC_SYS_010** | `Add_Student_Manually` | Manual commit with a completely unique Student ID reference | Returns `F_OK` -> Struct serialized and written to DB | ✅ Pass |
+| **TC_SYS_011** | `Add_Student_Manually` | Manual commit with an ID already allocated and active in binary DB | Returns `F_ID_ALREADY_EXISTS` -> Data integrity lock | ✅ Pass |
+
+### 2. Application Control & UI Router Validation (`App.c`)
+
+| Test Case ID | Interface Choice Option | Runtime Scenario Triggered | Expected UI Behavior & Response Logs | Pass/Fail |
+| :--- | :--- | :--- | :--- | :---: |
+| **TC_APP_001** | `Choice == 1` (Manual Input) | Successful completion of sequential manual entry | Console output: `"Student added successfully."` | ✅ Pass |
+| **TC_APP_002** | `Choice == 2` (File Import) | All comma-separated records inside text file are valid | Console output: `"Students imported successfully."` | ✅ Pass |
+| **TC_APP_003** | `Choice == 3` (Find ID) | Input an existing registered Student ID integer | Invokes `Print_Student()` -> Renders mapped profile table | ✅ Pass |
+| **TC_APP_004** | `Choice == 3` (Find ID) | Input an unassigned/inactive Student ID integer | Console output: `"Student not found."` | ✅ Pass |
+| **TC_APP_005** | `Choice == 4` (Find Name) | Input a name string not found anywhere in system cache | Console output: `"No students found with that first name."` | ✅ Pass |
+| **TC_APP_006** | `Choice == 5` (Get Course) | Query a Course ID that has zero student profiles enrolled | Console output: `"No students found in this course."` | ✅ Pass |
+| **TC_APP_007** | `Choice == 6` (Update) | Attempt to update details of an unregistered Student ID | Console output: `"Student not found."` | ✅ Pass |
+| **TC_APP_008** | `Choice == 7` (Delete Single) | Attempt to remove an unregistered Student ID from system | Console output: `"Student not found."` | ✅ Pass |
+| **TC_APP_009** | `Choice == 8` (Show All) | Trigger master list display when database array contains zero records | Console output: `"No active students to display."` | ✅ Pass |
+| **TC_APP_010** | `Choice == 9` (Wipe DB) | Safe global deletion invoked by administrative choice | Console output: `"All students deleted successfully."` | ✅ Pass |
+| **TC_APP_011** | `Choice == 10` (Restore) | Request structural runtime rollback from local backup sector | Console output: `"Database restored from backup successfully."` | ✅ Pass |
+| **TC_APP_012** | `Choice == Invalid` | Enter integer out of range or characters (e.g., `12` or `abc`) | Console output: `"Invalid choice. Please try again."` | ✅ Pass |
 
 ---
 
-## 🚀 Installation, Compilation & Launch
+## 🚀 Compilation & Deployment Guidelines
 
-1. Pull the remote repository workspace down to your local machine:
+1. Pull the remote repository workspace layout to your workstation machine:
    ```bash
    git clone https://github.com
    ```
-2. Open the solution layout master workspace `Student_Information_Management_System_v1.sln` inside **Microsoft Visual Studio**.
-3. Rebuild the solution environment.
-4. Execute `Ctrl + F5` to fire up the native interactive console administration terminal dashboard.
+2. Open `Student_Information_Management_System_v1.sln` inside **Microsoft Visual Studio**.
+3. Rebuild the solution environment (`Ctrl + Shift + B`).
+4. Execute `Ctrl + F5` to compile, link, and invoke the native interactive console administration terminal dashboard.
+
+---
+
+## License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Author
+**Mahmoud Saleh**
+* Embedded Systems Engineer
+* [GitHub Profile](https://github.com/Mahmoud976)
+* [LinkedIn Profile](https://www.linkedin.com/in/mahmoud-m-saleh/)
+
