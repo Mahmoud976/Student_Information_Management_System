@@ -31,7 +31,7 @@
 
 <br/>
 
-**[Overview](#overview) · [Read this first](#sources) · [Architecture](#architecture) · [Record format](#record) · [Menu](#menu) · [Import format](#import) · [String library](#strings) · [Status codes](#codes) · [Build](#build) · [Limits](#limits) · [Layout](#layout) · [Author](#author)**
+**[Overview](#overview) · [Where the code is](#sources) · [Architecture](#architecture) · [Record format](#record) · [Menu](#menu) · [Import format](#import) · [String library](#strings) · [Status codes](#codes) · [Build](#build) · [Limits](#limits) · [Layout](#layout) · [Author](#author)**
 
 </div>
 
@@ -62,13 +62,25 @@ Students are added one at a time or imported from a comma-separated file. Record
 
 <a id="sources"></a>
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Read%20This%20First&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Read This First"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Where%20the%20Code%20Is&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Where the Code Is"/>
 </div>
 
-> [!IMPORTANT]
-> **This repository holds the Visual Studio project and this document. It does not hold the `.c` and `.h` files.** The solution was created inside a parent folder, so the project file points at sources one level up (`..\Student_Information_Management_System\App.c` and friends), and that folder was never committed.
->
-> The full source of the project is committed in the master's archive: [Master_Embedded_Systems → Projects/First_Term/Student_Information_Management_System](https://github.com/Mahmoud976/Master_Embedded_Systems/tree/main/Projects/First_Term/Student_Information_Management_System). Everything described below was read from those files: `App.c` (149 lines), `System.c` (784), `String.c` (441), `main.c`, and the four headers. To build here, copy those eight files into a folder named `Student_Information_Management_System` beside this repository and open the solution.
+The eight source files and `Data.txt` sit in the repository root, next to the solution. The project file refers to them as `..\Student_Information_Management_System\App.c` and so on, which resolves back to this same folder as long as the repository keeps its name:
+
+```text
+Student_Information_Management_System/          <- clone here
+├── Student_Information_Management_System_v1.sln
+├── Student_Information_Management_System_v1.vcxproj
+├── App.c      App.h
+├── System.c   System.h
+├── String.c   String.h
+├── My_Typedef.h
+├── main.c
+└── Data.txt
+```
+
+> [!NOTE]
+> The same sources are also kept in the master's archive, [Master_Embedded_Systems → Projects/First_Term/Student_Information_Management_System](https://github.com/Mahmoud976/Master_Embedded_Systems/tree/main/Projects/First_Term/Student_Information_Management_System), together with the technical report for the project. The description below was read from these files.
 
 <br/>
 
@@ -227,23 +239,16 @@ Every database function returns `F_Return_t`:
 <img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Build%20and%20Run&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Build and Run"/>
 </div>
 
-The sources are not in this repository, so step 1 is fetching them:
-
 ```bash
 git clone https://github.com/Mahmoud976/Student_Information_Management_System.git
-git clone https://github.com/Mahmoud976/Master_Embedded_Systems.git
-
-# put the sources where the project file expects them: one level up, same folder name
-mv Master_Embedded_Systems/Projects/First_Term/Student_Information_Management_System ./sources
 ```
 
-Then open `Student_Information_Management_System_v1.sln` in Visual Studio, or point the project at the copied folder. `Ctrl + Shift + B` builds, `Ctrl + F5` runs.
+Open `Student_Information_Management_System_v1.sln` in Visual Studio, `Ctrl + Shift + B` builds, `Ctrl + F5` runs. There is no copy step: the project's `..\Student_Information_Management_System\` paths point back at the repository root when the clone folder keeps that name.
 
-With a plain compiler, the same eight files build directly:
+With GCC, three declarations in `String.c` disagree with `String.h` (see [Known limits](#limits)), so align those three signatures first, then build the four files directly:
 
 ```bash
-cd sources
-cc -std=c11 -o sims main.c App.c System.c String.c
+cc -std=gnu11 -o sims main.c App.c System.c String.c
 ./sims
 ```
 
@@ -264,7 +269,7 @@ The program creates `Students_Information.db` in its working directory on first 
 
 | Limit | Detail |
 |---|---|
-| **The sources are not in this repository** | Only the solution, project and filters are committed. The project references `..\Student_Information_Management_System\*.c`, so it does not build from a fresh clone of this repo alone. The code is in the [Master_Embedded_Systems archive](https://github.com/Mahmoud976/Master_Embedded_Systems/tree/main/Projects/First_Term/Student_Information_Management_System). |
+| **Three declarations disagree with the header** | `String.c` defines `my_memcmp` as `sint32_t`, `my_strlen` as `uint32_t`, and `my_strncpy`'s length as `size_t`, while `String.h` declares `int`, `int` and `int`. GCC rejects all three as conflicting types, so a GCC build needs those three signatures aligned first. With them aligned, the four files compile and link cleanly (GCC 11.4). The code is left exactly as it was written. |
 | **The binary file is not portable** | Records are written with `fwrite` on `sizeof(Student_t)`, so the layout depends on the compiler's padding and on `float` and `long` sizes. A file written by MSVC is not guaranteed to read back correctly under another compiler. |
 | **`My_Typedef.h` redefines the fixed-width types** | It typedefs `uint8_t`, `uint16_t`, `uint32_t` itself rather than including `<stdint.h>`, and maps `uint32_t` to `unsigned long`. That is correct on Windows, where `long` is 32 bits, but not on a 64-bit Linux build. |
 | **A standard call slipped through** | Option 1 in `App.c` trims the name with `strcspn` from the C library, while `String.c` provides `my_strcspn`. Both work; the "no C string library" claim is only true for the modules that use the `my_` versions. |
@@ -283,24 +288,22 @@ The program creates `Students_Information.db` in its working directory on first 
 </div>
 
 ```text
-Student_Information_Management_System/            # this repository
+Student_Information_Management_System/
 ├── Student_Information_Management_System_v1.sln  # solution to open
 ├── Student_Information_Management_System_v1.vcxproj
 ├── Student_Information_Management_System_v1.vcxproj.filters
 │                                                 # filters: APP, System, String_L, Source Files
+├── main.c                                        # the application
+├── App.c / App.h                                 # menu and prompts
+├── System.c / System.h                           # database operations
+├── String.c / String.h                           # the 17 string functions
+├── My_Typedef.h                                  # fixed-width type aliases
+├── Data.txt                                      # sample import file
 ├── LICENSE
 └── README.md
-
-../Student_Information_Management_System/         # the sources, expected one level up
-├── main.c
-├── App.c / App.h
-├── System.c / System.h
-├── String.c / String.h
-├── My_Typedef.h
-├── Students_Information.db
-├── Backup_Students_Information.db
-└── Data.txt
 ```
+
+The two database files, `Students_Information.db` and `Backup_Students_Information.db`, are created in the working directory at run time; they are not tracked here.
 
 <br/>
 
