@@ -1,224 +1,327 @@
-# 🎓 Student Information Management System (SIMS)
+<div align="center">
 
-[![Release](https://img.shields.io/github/v/release/Mahmoud976/STM32-Smart-Car-Parking-System)](https://github.com/Mahmoud976/Student_Information_Management_System/releases/tag/v1.0.0
-)
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1D4ED8,50:1E3A8A,100:0B1220&amp;height=200&amp;section=header&amp;text=Student%20Information%20Management%20System&amp;fontSize=46&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=38&amp;desc=A%20binary-file%20database%20and%20its%20own%20string%20library%2C%20in%20C&amp;descSize=19&amp;descAlignY=62" width="100%" alt="Student Information Management System"/>
 
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+<a href="https://github.com/Mahmoud976/Student_Information_Management_System">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1100&amp;color=2563EB&amp;center=true&amp;vCenter=true&amp;width=920&amp;height=40&amp;lines=Seventeen+string+functions+written+from+scratch;Records+as+fixed+size+binary+blocks%2C+not+text;Logical+delete%2C+backup+and+restore+built+in" alt="Typing animation"/>
+</a>
 
+<br/>
 
-A highly optimized, production-grade **C-based Management System** driven by a customized infrastructure backend. This project features a **complete bare-metal implementation of the standard C string and memory library (`string.h`) from scratch** combined with a robust **Binary Object-File Database System**. It demonstrates deep competence in translation unit architecture, pointer arithmetic, static tracking, and defensive input validation crucial for **Embedded Systems**, automotive software, and high-reliability programming.
+![C](https://img.shields.io/badge/C-ANSI%20C-1D4ED8?style=for-the-badge&logo=c&logoColor=white)
+![Visual Studio](https://img.shields.io/badge/Visual%20Studio-v143%20toolset-5C2D91?style=for-the-badge&logo=visualstudio&logoColor=white)
+![Storage](https://img.shields.io/badge/Storage-binary%20record%20file-0EA5E9?style=for-the-badge)
+![std](https://img.shields.io/badge/string.h-not%20used-6B7280?style=for-the-badge)
 
----
+![Kind](https://img.shields.io/badge/kind-course%20project-1D4ED8?style=flat-square)
+![Interface](https://img.shields.io/badge/interface-console%20menu-8957E5?style=flat-square)
+![Licence](https://img.shields.io/badge/licence-MIT-2EA44F?style=flat-square)
 
-## 🛠️ Software Architecture & Design Framework
-- **Language Standard:** ANSI C (100% Type-Safe Structure Matrix).
-- **Core Design Goal:** Zero dependency on external standard C text utilities (`<string.h>`). Every single dynamic string processing manipulation inside the system runs through proprietary verified algorithms.
-- **Project Design:** Object-Oriented design patterns implemented in standard C (Encapsulation via independent modules using independent `.c` and `.h` translation units).
-- **Data Persistence:** In-memory cached operations integrated with dynamic Binary File I/O stream serialization.
+<br/>
 
----
+<table align="center">
+<tr>
+<td align="center"><h2>11</h2><sub>menu<br/>operations</sub></td>
+<td align="center"><h2>17</h2><sub>string functions<br/>written from scratch</sub></td>
+<td align="center"><h2>784</h2><sub>lines in the<br/>database module</sub></td>
+<td align="center"><h2>10</h2><sub>courses in<br/>the enum</sub></td>
+<td align="center"><h2>0</h2><sub>external<br/>dependencies</sub></td>
+</tr>
+</table>
 
-## 📁 Repository Structure Topology
+<br/>
 
-The physical layout layout mirrors the underlying project source structure within the environment:
+**[Overview](#overview) · [Read this first](#sources) · [Architecture](#architecture) · [Record format](#record) · [Menu](#menu) · [Import format](#import) · [String library](#strings) · [Status codes](#codes) · [Build](#build) · [Limits](#limits) · [Layout](#layout) · [Author](#author)**
+
+</div>
+
+<br/>
+
+<a id="overview"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Overview&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Overview"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=16&amp;pause=900&amp;color=2563EB&amp;center=true&amp;vCenter=true&amp;width=860&amp;height=28&amp;lines=One+record+struct%2C+written+and+read+as+a+whole+block" alt="Section subtitle"/>
+</div>
+
+A console student records system built to show two things: that a database can be a plain binary file when the record is a fixed-size struct, and that the string handling underneath it can be written by hand instead of taken from `<string.h>`.
+
+Students are added one at a time or imported from a comma-separated file. Records are searched by ID, by first name and by course, updated in place, deleted logically, and the whole file can be backed up, cleared and restored. The interface is a numbered menu; every operation returns a status code from one enum.
+
+### 📇 Project card
+
+| | |
+|---|---|
+| 🏷 **Type** | Course project, data structures and file handling in C |
+| 🧰 **Toolchain** | Microsoft Visual Studio, `v143`, MSVC |
+| 💾 **Storage** | `Students_Information.db`, a binary file of `Student_t` blocks |
+| 🧵 **Interface** | 11-option console menu |
+| 🧩 **Own code** | 17 string and memory functions, no `<string.h>` |
+| 📜 **Licence** | MIT |
+
+<br/>
+
+<a id="sources"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Read%20This%20First&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Read This First"/>
+</div>
+
+> [!IMPORTANT]
+> **This repository holds the Visual Studio project and this document. It does not hold the `.c` and `.h` files.** The solution was created inside a parent folder, so the project file points at sources one level up (`..\Student_Information_Management_System\App.c` and friends), and that folder was never committed.
+>
+> The full source of the project is committed in the master's archive: [Master_Embedded_Systems → Projects/First_Term/Student_Information_Management_System](https://github.com/Mahmoud976/Master_Embedded_Systems/tree/main/Projects/First_Term/Student_Information_Management_System). Everything described below was read from those files: `App.c` (149 lines), `System.c` (784), `String.c` (441), `main.c`, and the four headers. To build here, copy those eight files into a folder named `Student_Information_Management_System` beside this repository and open the solution.
+
+<br/>
+
+<a id="architecture"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Architecture&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Architecture"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=16&amp;pause=900&amp;color=2563EB&amp;center=true&amp;vCenter=true&amp;width=860&amp;height=28&amp;lines=Three+modules%2C+one+record+struct%2C+one+file" alt="Section subtitle"/>
+</div>
+
+```mermaid
+flowchart TD
+    MAIN["main.c<br/>calls App_System()"] --> APP["App.c<br/>menu, prompts, switch on 1-11"]
+    APP --> SYS["System.c<br/>CRUD, validation, backup, restore"]
+    SYS --> STR["String.c<br/>17 hand-written string functions"]
+    SYS -->|"fwrite / fread<br/>whole Student_t"| DB[("Students_Information.db")]
+    SYS -->|"copy"| BK[("Backup_Students_Information.db")]
+    APP -->|"option 2"| IMP["Data.txt<br/>comma-separated import"]
+
+    style MAIN fill:#1D4ED8,color:#fff
+    style APP fill:#2563EB,color:#fff
+    style SYS fill:#3B82F6,color:#fff
+    style STR fill:#0EA5E9,color:#fff
+```
+
+| Module | Lines | Responsibility |
+|---|---:|---|
+| `App.c` | 149 | The menu loop, the prompts, and the switch that routes each choice to the system layer |
+| `System.c` | 784 | Every database operation, plus the two `static` helpers `Is_ID_In_DB` and `Backup_Student_DB` |
+| `String.c` | 441 | The string and memory functions the rest of the code calls instead of the C library |
+| `main.c` | 4 | Calls `App_System()` and returns |
+
+<br/>
+
+<a id="record"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=The%20Record%20and%20the%20File&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="The Record and the File"/>
+</div>
+
+One student is one struct, and one struct is one write:
+
+```c
+typedef struct
+{
+    uint32_t id;                     /* unique student ID            */
+    char     first_name[50];
+    char     last_name[50];
+    float    GPA;
+    uint8_t  courses[10];            /* course IDs, 1..10            */
+    uint8_t  course_count;           /* how many are in use          */
+    bool     is_active;              /* logical delete flag          */
+} Student_t;
+```
+
+Because the size is fixed, the file needs no parser and no index: record *n* is at offset `n * sizeof(Student_t)`, so `fread`/`fwrite` of one struct moves exactly one student. That is why an update rewrites the file in place rather than patching text.
+
+| Field | Type | Rule enforced on import |
+|---|---|---|
+| `id` | `uint32_t` | must not already exist as an active record |
+| `first_name`, `last_name` | 50 bytes each | truncated to 49 characters plus terminator |
+| `GPA` | `float` | rejected outside `0.0` to `4.0` |
+| `courses[]`, `course_count` | up to 10 IDs | count must be 1 to 10, each ID 1 to 10, no duplicates |
+| `is_active` | `bool` | set to 1 on insert; cleared by delete |
+
+<br/>
+
+<a id="menu"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=The%20Menu&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="The Menu"/>
+</div>
+
+| # | Operation | Function | Notes |
+|:-:|---|---|---|
+| 1 | Add student manually | `Add_Student_Manually` | reads ID, names, GPA, then each course ID |
+| 2 | Add students from file | `Add_Student_From_File` | validates every row, skips bad ones, prints why |
+| 3 | Find by ID | `Find_Student_By_ID` then `Print_Student` | prints the full record |
+| 4 | Find by first name | `Find_Student_By_First_Name` | prints every match |
+| 5 | Get students by course | `Get_Students_By_Course` | iterates the file, filters on `courses[]` |
+| 6 | Update student | `Update_Student` | rewrites the record in place |
+| 7 | Delete single student | `Delete_Student` | sets `is_active = 0`, keeps the bytes |
+| 8 | Show all students | `Show_All_Students` | active records only |
+| 9 | Delete all students | `Delete_All_Students_Safe` | backs up first, then truncates the file |
+| 10 | Restore from backup | `Restore_Student_DB` | copies the backup over the database |
+| 11 | Exit | — | returns from `App_System` |
+
+Delete is logical: the record stays in the file and every reader skips it when `is_active` is false. Option 9 is the only operation that really empties the file, and it takes a backup first so option 10 can bring the data back.
+
+<br/>
+
+<a id="import"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=The%20Import%20Format&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="The Import Format"/>
+</div>
+
+One student per line, comma separated, no header row:
 
 ```text
-Student_Information_Management_System/
-├── Student_Information_Management_System_v1/
-│   ├── APP/                # Application Orchestration Layer
-│   │   ├── App.c           # Master execution switch loop & interactive console UI
-│   │   └── App.h           # Core system state configurations
-│   ├── String_L/           # Proprietary Infrastructure & Custom C-Standard Library
-│   │   ├── String.c        # In-house implementation of memory & string operations (Zero string.h)
-│   │   ├── String.h        # Exposed custom prototypes with explicit type-safety guards
-│   │   └── My Typedef.h    # Environment basic data-types overrides and core structs
-│   ├── System/             # Database Core Management Logic
-│   │   ├── System.c        # Student binary storage handling & CRUD logic mutations
-│   │   └── System.h        # Student record configuration data-structures & course matrices
-│   ├── main.c              # Application bootstrap routine (triggers App_System)
-│   └── .gitignore          # Production environment file system filter (Toptal template)
-└── Student_Information_Management_System_v1.sln  # Visual Studio Solution File
+id,first_name,last_name,GPA,course_count,course_1,...,course_n
 ```
 
----
-
-## 🔀 Deep System Logic Flowcharts
-
-### 1. Master Application Flowchart (`App.c`)
-The following diagram tracks the runtime execution loop, command decoding sequence, and dynamic module interactions controlled by `App_System()`:
-
-```mermaid
-graph TD
-    A([Bootstrap: main.c]) --> B[Invoke App_System Loop]
-    B --> C[Render Administrative Console GUI Menu]
-    C --> D{Capture Choice 1-11}
-    
-    %% Option 1: Manual Input
-    D -- "1" --> E[Add Student Manually] --> E1[Scan Record Values from Stdin]
-    E1 --> E2[Parse Name Input via custom my_strcspn] --> E3{Add_Student_Manually}
-    E3 -- F_OK --> S1[Print: Student added successfully] --> C
-    E3 -- Error --> Err1[Print: Error adding student] --> C
-
-    %% Option 2: File Handling
-    D -- "2" --> F[Add Students From File] --> F1[Scan Target Filename String]
-    F1 --> F2{Add_Student_From_File}
-    F2 -- F_OK --> S2[Print: Students imported successfully] --> C
-    F2 -- Error --> Err2[Print: Error importing students] --> C
-
-    %% Option 3: Search ID
-    D -- "3" --> G[Find Student By ID] --> G1{Find_Student_By_ID}
-    G1 -- F_OK --> G2[Invoke Print_Student] --> C
-    G1 -- Error --> Err3[Print: Student not found] --> C
-
-    %% Option 4: Search Name
-    D -- "4" --> H[Find Student By First Name] --> H1{Find_Student_By_First_Name}
-    H1 -- F_OK --> H2[Output Matched Records Profile] --> C
-    H1 -- Error --> Err4[Print: No students found with that first name] --> C
-
-    %% Option 5: Filter Course
-    D -- "5" --> I[Get Students By Course] --> I1{Get_Students_By_Course}
-    I1 -- F_OK --> I2[Render Multi-Student Grade Table] --> C
-    I1 -- Error --> Err5[Print: No students found in this course] --> C
-
-    %% Option 6 & 7: Mutations
-    D -- "6" --> J[Update Student Engine] --> J1{Update_Student} --> C
-    D -- "7" --> K[Delete Single Student] --> K1{Delete_Student} --> C
-    
-    %% Option 8, 9 & 10: DB Control
-    D -- "8" --> L[Show All Students] --> L1{Show_All_Students} --> C
-    D -- "9" --> M[Delete All Students Safely] --> M1{Delete_All_Students_Safe} --> C
-    D -- "10" --> N[Restore DB from Backup] --> N1{Restore_Student_DB} --> C
-    
-    %% Exit
-    D -- "11" --> O([Exit Session: Break Loop])
-    D -- Default --> CD[Print: Invalid Choice] --> C
-
-    style A fill:#4CAF50,stroke:#333,stroke-width:2px,color:#fff
-    style D fill:#FF9800,stroke:#333,stroke-width:2px,color:#fff
-    style O fill:#f44336,stroke:#333,stroke-width:2px,color:#fff
+```text
+1,Ahmed,Ali,3.45,3,1,3,5
+2,Mohamed,Salah,3.80,2,2,4
+3,Sara,Hassan,3.20,4,1,2,6,8
+5,mahmoud,saleh,3.9,6,1,2,3,4,5,6
 ```
 
-### 2. Core Database Mechanism Flowchart (`System.c`)
-This flowchart details the low-level binary parsing and validation checks occurring within the structural database layer:
+`Data.txt` in the archive ships with that sample, including a deliberately repeated ID 5 further down the file, which is what the duplicate check is for. A rejected row never stops the import: the reason is printed (`Invalid GPA 4.50 for student ID 7`, `Duplicate course 5`, and so on) and the next line is read.
 
-```mermaid
-graph TD
-    %% System Initialization
-    StartInit([Call: System_Init]) --> OpenInit[fopen: Students_Information.db with ab+]
-    OpenInit --> CheckInit{Is fptr NULL?}
-    CheckInit -- Yes --> RetFileError[Return: F_FILE_OPEN_ERROR]
-    CheckInit -- No --> CloseInit[fclose fptr & Guarantee Existence] --> RetOK[Return: F_OK]
+The tokenizer is the project's own `my_strtok`, which keeps its position in a `static` pointer between calls, the way the standard function does.
 
-    %% Add Student From File
-    StartFile([Call: Add_Student_From_File]) --> CheckParam{import_file NULL?}
-    CheckParam -- Yes --> RetNotOK[Return: F_NOT_OK]
-    CheckParam -- No --> OpenImport[Open import_file with r & db with ab+]
-    OpenImport --> LoopLine{fgets: Read Line by Line}
-    
-    %% Parsing Loop
-    LoopLine -- Line Found --> ResetStruct[my_memset Student Struct to 0]
-    ResetStruct --> ParseID[Extract ID via my_strtok & atoi]
-    ParseID --> CheckDupDB[Scan DB for ID Collision]
-    CheckDupDB --> ParseName[Extract First/Last Name via my_strncpy]
-    ParseName --> ParseGPA[Extract & Validate GPA 0.0 to 4.0]
-    ParseGPA --> ParseCourses[Loop my_strtok: Validate & Filter Course IDs]
-    ParseCourses --> FinalCheck{Duplicate ID OR Invalid Course OR Count Mismatch?}
-    
-    FinalCheck -- Yes (Errors) --> PrintSkip[Print Error Status & Skip Line] --> LoopLine
-    FinalCheck -- No (Valid) --> WriteDB[fwrite: Append Student Struct to DB File] --> LoopLine
-    
-    LoopLine -- EOF --> CloseFiles[fclose Both Files] --> PrintComp[Print: Import completed] --> RetStatus[Return: status]
+<br/>
 
-    %% Add Student Manually
-    StartManual([Call: Add_Student_Manually]) --> OpenManual[Open DB with ab & rb]
-    OpenManual --> CheckDupManual{fread Loop: Does ID Exist & Active?}
-    CheckDupManual -- Yes --> RetExists[Return: F_ID_ALREADY_EXISTS]
-    CheckDupManual -- No --> WriteManual[fwrite: Append Struct to DB File] --> CloseManual[fclose Files] --> RetOK2[Return: F_OK]
+<a id="strings"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=The%20String%20Library&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="The String Library"/>
+</div>
 
-    style StartInit fill:#00BCD4,stroke:#333,stroke-width:2px,color:#fff
-    style StartFile fill:#2196F3,stroke:#333,stroke-width:2px,color:#fff
-    style StartManual fill:#9C27B0,stroke:#333,stroke-width:2px,color:#fff
-    style RetFileError fill:#f44336,stroke:#333,stroke-width:1px,color:#fff
+`String.c` implements the subset of the C library the system needs, under `my_` names, so the code base never includes `<string.h>`:
+
+| Group | Functions |
+|---|---|
+| Memory | `my_memcpy`, `my_memset`, `my_memcmp` |
+| Length and search | `my_strlen`, `my_chinstr`, `my_strchr`, `my_strrchr`, `my_strstr`, `my_strpbrk` |
+| Span | `my_strspn`, `my_strcspn` |
+| Copy and join | `my_strcpy`, `my_strncpy`, `my_strcat`, `my_strncat` |
+| Tokenising and transform | `my_strtok`, `my_strxfrm` |
+
+The headers still pull in `<stdio.h>`, `<stdlib.h>` and `<stdbool.h>`, so this is a replacement for the string functions, not a freestanding build.
+
+<br/>
+
+<a id="codes"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Status%20Codes&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Status Codes"/>
+</div>
+
+Every database function returns `F_Return_t`:
+
+| Code | Meaning |
+|---|---|
+| `F_OK` | the operation completed |
+| `F_NOT_OK` | generic failure, including a null argument |
+| `F_FILE_OPEN_ERROR` | the database or import file could not be opened |
+| `F_FILE_READ_ERROR` | a read from the file failed |
+| `F_FILE_WRITE_ERROR` | a write to the file failed |
+| `F_ID_ALREADY_EXISTS` | the ID is already in use by an active record |
+| `F_ID_NOT_FOUND` | no active record with that ID |
+| `F_FNAME_NOT_FOUND` | no record with that first name |
+| `F_COURSE_NOT_FOUND` | no student registered for that course |
+| `F_FILE_IS_EMPTY` | the database holds no active records |
+
+<br/>
+
+<a id="build"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Build%20and%20Run&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Build and Run"/>
+</div>
+
+The sources are not in this repository, so step 1 is fetching them:
+
+```bash
+git clone https://github.com/Mahmoud976/Student_Information_Management_System.git
+git clone https://github.com/Mahmoud976/Master_Embedded_Systems.git
+
+# put the sources where the project file expects them: one level up, same folder name
+mv Master_Embedded_Systems/Projects/First_Term/Student_Information_Management_System ./sources
 ```
 
----
+Then open `Student_Information_Management_System_v1.sln` in Visual Studio, or point the project at the copied folder. `Ctrl + Shift + B` builds, `Ctrl + F5` runs.
 
-## 🧠 Core Algorithms & Validation Logics
+With a plain compiler, the same eight files build directly:
 
-### 1. Binary Object Database Engine (`System/`)
-Instead of storing records as vulnerable, slow-parsing plain text, the engine utilizes dynamic raw binary streams (`Students_Information.db`). It commits and extracts whole sequential memory blocks using `fwrite` and `fread` mapped directly to `sizeof(Student_t)`. This achieves hardware logging determinism equivalent to **EEPROM Flash Memory Logging**.
+```bash
+cd sources
+cc -std=c11 -o sims main.c App.c System.c String.c
+./sims
+```
 
-### 2. Comma-Separated Token Verification (`Add_Student_From_File`)
-A robust transactional parsing pipeline that acts as a gatekeeper for incoming file data:
-- **Tokenization:** Calls the custom `my_strtok` to extract fields.
-- **GPA Bounds Constraints:** Validates if `GPA` is strictly within academic range boundaries `[0.0f - 4.0f]`.
-- **Course Integrity Filters:** Screens isolated course sequences to prevent duplicate entries for a single student profile and automatically rejects misconfigured input records to protect runtime stability.
+The program creates `Students_Information.db` in its working directory on first use and looks for `Backup_Students_Information.db` there when you restore, so run it from the folder that holds the data files.
 
-### 3. Advanced Custom Text Utilities (`String_L/`)
-- **Stateful Parsing (`my_strtok`):** Employs an internal context tracker (`static char* next`) allowing continuous multi-module phrase segmentation without risking pointer decay or scope leakage.
-- **Safe Boundary Truncation (`my_strncpy` / `my_strcspn`):** Custom functions substitute dangerous legacy string buffers to systematically strip newline formatting characters and enforce null-termination (`'\0'`), preventing buffer overflow vulnerabilities.
+<br/>
 
----
+<a id="limits"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Known%20Limits&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Known Limits"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=16&amp;pause=900&amp;color=2563EB&amp;center=true&amp;vCenter=true&amp;width=860&amp;height=28&amp;lines=What+the+code+does+not+do" alt="Section subtitle"/>
+</div>
 
-## 🧪 Exhaustive Quality Verification Matrix (Test Suite)
+<details open>
+<summary><b>⚠️ Honest notes</b></summary>
 
-The system components were verified using a precise, deterministic test suite covering core operations, constraint enforcement, and exceptional error branches to prove absolute runtime predictability and data integrity:
+<br/>
 
-### 1. System Module & Binary DB Validation (`System.c`)
+| Limit | Detail |
+|---|---|
+| **The sources are not in this repository** | Only the solution, project and filters are committed. The project references `..\Student_Information_Management_System\*.c`, so it does not build from a fresh clone of this repo alone. The code is in the [Master_Embedded_Systems archive](https://github.com/Mahmoud976/Master_Embedded_Systems/tree/main/Projects/First_Term/Student_Information_Management_System). |
+| **The binary file is not portable** | Records are written with `fwrite` on `sizeof(Student_t)`, so the layout depends on the compiler's padding and on `float` and `long` sizes. A file written by MSVC is not guaranteed to read back correctly under another compiler. |
+| **`My_Typedef.h` redefines the fixed-width types** | It typedefs `uint8_t`, `uint16_t`, `uint32_t` itself rather than including `<stdint.h>`, and maps `uint32_t` to `unsigned long`. That is correct on Windows, where `long` is 32 bits, but not on a 64-bit Linux build. |
+| **A standard call slipped through** | Option 1 in `App.c` trims the name with `strcspn` from the C library, while `String.c` provides `my_strcspn`. Both work; the "no C string library" claim is only true for the modules that use the `my_` versions. |
+| **GPA and course input are trusted at the keyboard** | The range checks run in the file import path; the manual entry path stores whatever `scanf` accepts. |
+| **Deletes are logical and never reclaimed** | `Delete_Student` only clears `is_active`, so the file keeps growing and a deleted ID can be added again. |
+| **Backup is a copy, not a history** | `Backup_Student_DB` copies the current database over the backup file, so there is exactly one restore point: the state just before the last clear. |
+| **No tests, no CI** | Verification was manual, through the menu. |
 
-| Test Case ID | Monitored Target Routine | Inputs / Simulation Conditions | Expected Return Status / Log Output | Pass/Fail |
-| :--- | :--- | :--- | :--- | :---: |
-| **TC_SYS_001** | `System_Init` | First system boot (DB file does not exist) | Returns `F_OK` -> Creates blank `Students_Information.db` | ✅ Pass |
-| **TC_SYS_002** | `Add_Student_From_File` | Pass a `NULL` pointer as a file path | Returns `F_NOT_OK` -> Safety guard triggers | ✅ Pass |
-| **TC_SYS_003** | `Add_Student_From_File` | Provide non-existing filename or path | Returns `F_FILE_OPEN_ERROR` -> Aborts operation | ✅ Pass |
-| **TC_SYS_004** | `Add_Student_From_File` | Parse row with invalid GPA out of bounds (e.g., `4.5` or `-0.5`) | Logs: `"Invalid GPA [Value] for student ID [ID]"` -> Row Ignored | ✅ Pass |
-| **TC_SYS_005** | `Add_Student_From_File` | Parse row with invalid expected course count (`> MAX_COURSES`) | Logs: `"Invalid expected course count [Count]"` -> Row Ignored | ✅ Pass |
-| **TC_SYS_006** | `Add_Student_From_File` | Parse row with out-of-range Course ID (`< 1` or `> MAX_COURSE_ID`) | Logs: `"Invalid course ID [Course_ID]"` -> Course Skipped | ✅ Pass |
-| **TC_SYS_007** | `Add_Student_From_File` | Parse row with redundant identical courses (e.g., `5, 5`) | Logs: `"Duplicate course [Course_ID]"` -> Deduplication Guard | ✅ Pass |
-| **TC_SYS_008** | `Add_Student_From_File` | Parse row with duplicate ID already active in the Database file | Logs: `"Skipping student ID [ID] due to errors: - Duplicate ID"` | ✅ Pass |
-| **TC_SYS_009** | `Add_Student_Manually` | Insert pointer pointing to `NULL` block structure | Returns `F_NOT_OK` -> Pointer protection guard | ✅ Pass |
-| **TC_SYS_010** | `Add_Student_Manually` | Manual commit with a completely unique Student ID reference | Returns `F_OK` -> Struct serialized and written to DB | ✅ Pass |
-| **TC_SYS_011** | `Add_Student_Manually` | Manual commit with an ID already allocated and active in binary DB | Returns `F_ID_ALREADY_EXISTS` -> Data integrity lock | ✅ Pass |
+</details>
 
-### 2. Application Control & UI Router Validation (`App.c`)
+<br/>
 
-| Test Case ID | Interface Choice Option | Runtime Scenario Triggered | Expected UI Behavior & Response Logs | Pass/Fail |
-| :--- | :--- | :--- | :--- | :---: |
-| **TC_APP_001** | `Choice == 1` (Manual Input) | Successful completion of sequential manual entry | Console output: `"Student added successfully."` | ✅ Pass |
-| **TC_APP_002** | `Choice == 2` (File Import) | All comma-separated records inside text file are valid | Console output: `"Students imported successfully."` | ✅ Pass |
-| **TC_APP_003** | `Choice == 3` (Find ID) | Input an existing registered Student ID integer | Invokes `Print_Student()` -> Renders mapped profile table | ✅ Pass |
-| **TC_APP_004** | `Choice == 3` (Find ID) | Input an unassigned/inactive Student ID integer | Console output: `"Student not found."` | ✅ Pass |
-| **TC_APP_005** | `Choice == 4` (Find Name) | Input a name string not found anywhere in system cache | Console output: `"No students found with that first name."` | ✅ Pass |
-| **TC_APP_006** | `Choice == 5` (Get Course) | Query a Course ID that has zero student profiles enrolled | Console output: `"No students found in this course."` | ✅ Pass |
-| **TC_APP_007** | `Choice == 6` (Update) | Attempt to update details of an unregistered Student ID | Console output: `"Student not found."` | ✅ Pass |
-| **TC_APP_008** | `Choice == 7` (Delete Single) | Attempt to remove an unregistered Student ID from system | Console output: `"Student not found."` | ✅ Pass |
-| **TC_APP_009** | `Choice == 8` (Show All) | Trigger master list display when database array contains zero records | Console output: `"No active students to display."` | ✅ Pass |
-| **TC_APP_010** | `Choice == 9` (Wipe DB) | Safe global deletion invoked by administrative choice | Console output: `"All students deleted successfully."` | ✅ Pass |
-| **TC_APP_011** | `Choice == 10` (Restore) | Request structural runtime rollback from local backup sector | Console output: `"Database restored from backup successfully."` | ✅ Pass |
-| **TC_APP_012** | `Choice == Invalid` | Enter integer out of range or characters (e.g., `12` or `abc`) | Console output: `"Invalid choice. Please try again."` | ✅ Pass |
+<a id="layout"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Repository%20Layout&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Repository Layout"/>
+</div>
 
----
+```text
+Student_Information_Management_System/            # this repository
+├── Student_Information_Management_System_v1.sln  # solution to open
+├── Student_Information_Management_System_v1.vcxproj
+├── Student_Information_Management_System_v1.vcxproj.filters
+│                                                 # filters: APP, System, String_L, Source Files
+├── LICENSE
+└── README.md
 
-## 🚀 Compilation & Deployment Guidelines
+../Student_Information_Management_System/         # the sources, expected one level up
+├── main.c
+├── App.c / App.h
+├── System.c / System.h
+├── String.c / String.h
+├── My_Typedef.h
+├── Students_Information.db
+├── Backup_Students_Information.db
+└── Data.txt
+```
 
-1. Pull the remote repository workspace layout to your workstation machine:
-   ```bash
-   git clone https://github.com
-   ```
-2. Open `Student_Information_Management_System_v1.sln` inside **Microsoft Visual Studio**.
-3. Rebuild the solution environment (`Ctrl + Shift + B`).
-4. Execute `Ctrl + F5` to compile, link, and invoke the native interactive console administration terminal dashboard.
+<br/>
 
----
+<a id="author"></a>
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&amp;section=header&amp;text=Author&amp;fontSize=34&amp;color=0:1D4ED8,100:0B1220&amp;height=70&amp;fontColor=ffffff&amp;animation=scaleIn&amp;fontAlignY=52" width="100%" alt="Author"/>
+</div>
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+**Mahmoud Saleh** — embedded systems engineer
+[GitHub](https://github.com/Mahmoud976) · [LinkedIn](https://www.linkedin.com/in/mahmoud-m-saleh/)
 
----
+Licensed under the [MIT License](LICENSE).
 
-## Author
-**Mahmoud Saleh**
-* Embedded Systems Engineer
-* [GitHub Profile](https://github.com/Mahmoud976)
-* [LinkedIn Profile](https://www.linkedin.com/in/mahmoud-m-saleh/)
+<br/>
 
+<div align="center">
+
+<sub>A database of one struct, and the string library it stands on.</sub>
+
+⭐ **If this project is useful to you, a star helps it reach other embedded engineers.**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1D4ED8,50:1E3A8A,100:0B1220&amp;height=120&amp;section=footer" width="100%" alt="footer"/>
+
+</div>
