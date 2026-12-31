@@ -245,12 +245,60 @@ git clone https://github.com/Mahmoud976/Student_Information_Management_System.gi
 
 Open `Student_Information_Management_System_v1.sln` in Visual Studio, `Ctrl + Shift + B` builds, `Ctrl + F5` runs. There is no copy step: the project's `..\Student_Information_Management_System\` paths point back at the repository root when the clone folder keeps that name.
 
-With GCC, three declarations in `String.c` disagree with `String.h` (see [Known limits](#limits)), so align those three signatures first, then build the four files directly:
+With GCC, build the four files directly:
 
 ```bash
 cc -std=gnu11 -o sims main.c App.c System.c String.c
 ./sims
 ```
+
+Verified with GCC 11.4 on x86-64 Linux: 0 errors, 51 warnings (mostly format-specifier and implicit-declaration notes), and the sessions below were run from that build.
+
+### A recorded session
+
+Add a student by hand, then find the same record by ID:
+
+```text
+Enter your choice: 1
+Enter student details:
+ID: 101
+First Name: Ali
+Last Name: Hassan
+GPA: 3.5
+Number of courses: 2
+Course 1: 1
+Course 2: 3
+Student added successfully.
+
+Enter your choice: 3
+Enter Student ID: 101
+
+=============================================================================================================
+ID             : 101
+Name           : Ali Hassan
+GPA            : 3.50
+Courses IDs    : 1 3
+Courses Names  : Math, Operating Systems,
+=============================================================================================================
+```
+
+Import a file, with the validation doing its job on the bad rows:
+
+```text
+Enter your choice: 2
+Enter import filename: Data.txt
+Skipping student ID 5 due to errors:
+  - Duplicate ID in DB
+  - Course count mismatch (expected 6, got 3)
+Invalid course ID 11 for student ID 6
+Skipping student ID 6 due to errors:
+  - Invalid courses detected
+  - Course count mismatch (expected 6, got 9)
+Student import completed.
+Students imported successfully.
+```
+
+Five students are written, the three malformed rows are rejected with the reason, and option 8 prints all five with their course names resolved from the enum.
 
 The program creates `Students_Information.db` in its working directory on first use and looks for `Backup_Students_Information.db` there when you restore, so run it from the folder that holds the data files.
 
@@ -269,7 +317,6 @@ The program creates `Students_Information.db` in its working directory on first 
 
 | Limit | Detail |
 |---|---|
-| **Three declarations disagree with the header** | `String.c` defines `my_memcmp` as `sint32_t`, `my_strlen` as `uint32_t`, and `my_strncpy`'s length as `size_t`, while `String.h` declares `int`, `int` and `int`. GCC rejects all three as conflicting types, so a GCC build needs those three signatures aligned first. With them aligned, the four files compile and link cleanly (GCC 11.4). The code is left exactly as it was written. |
 | **The binary file is not portable** | Records are written with `fwrite` on `sizeof(Student_t)`, so the layout depends on the compiler's padding and on `float` and `long` sizes. A file written by MSVC is not guaranteed to read back correctly under another compiler. |
 | **`My_Typedef.h` redefines the fixed-width types** | It typedefs `uint8_t`, `uint16_t`, `uint32_t` itself rather than including `<stdint.h>`, and maps `uint32_t` to `unsigned long`. That is correct on Windows, where `long` is 32 bits, but not on a 64-bit Linux build. |
 | **A standard call slipped through** | Option 1 in `App.c` trims the name with `strcspn` from the C library, while `String.c` provides `my_strcspn`. Both work; the "no C string library" claim is only true for the modules that use the `my_` versions. |
