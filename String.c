@@ -8,7 +8,7 @@
 *
 *
 */
-sint32_t my_memcmp(const void* str1, const void* str2, int lenght)
+int my_memcmp(const void* str1, const void* str2, int lenght)
 {
 	sint32_t retval = 0;
 	uint8_t* temp1 = str1;  uint8_t* temp2 = str2;
@@ -75,7 +75,7 @@ void* my_memset(void* str, int value, int lenght)
 *
 *
 */
-uint32_t my_strlen(const char* str)
+int my_strlen(const char* str)
 {
 	uint32_t count = 0;
 	uint8_t* temp = str;
@@ -417,7 +417,7 @@ char* my_strcpy(char* dest, const char* src)
 }
 
 /* Copies up to n characters from source to destination */
-char* my_strncpy(char* dest, const char* src, size_t n)
+char* my_strncpy(char* dest, const char* src, int n)
 {
 	char* ptr = dest;
 	size_t i = 0;
@@ -438,4 +438,3 @@ char* my_strncpy(char* dest, const char* src, size_t n)
 
 	return dest;
 }
-
